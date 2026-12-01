@@ -13,6 +13,12 @@ import folium
 from streamlit_folium import st_folium
 from folium.plugins import Geocoder
 
+carto_key = st.secrets["CARTO_BASEMAP_API_KEY"]
+carto_tiles = (
+    "https://{s}.basemaps.cartocdn.com/rastertiles/light_all/"
+    "{z}/{x}/{y}{r}.png?key=" + carto_key
+)
+
 # read from parquet
 PARQ_BASE = (
     st.secrets.get("PARQ_BASE_URL")
@@ -418,7 +424,7 @@ with colA:
         location=[st.session_state.clicked_lat, st.session_state.clicked_lon],
         zoom_start=15,
         control_scale=True,
-        tiles="CartoDB positron",
+            tiles=carto_tiles, attr="© OpenStreetMap contributors © CARTO",
     )
     Geocoder(collapsed=True, add_marker=True, position="topleft").add_to(m) # add search to map
     # add previously clicked points in red
@@ -565,7 +571,8 @@ if df is not None:
                         )
         m2 = folium.Map(
             location=[st.session_state.clicked_lat, st.session_state.clicked_lon],
-            zoom_start=15, control_scale=True, tiles="CartoDB positron",
+            zoom_start=15, control_scale=True, 
+            tiles=carto_tiles, attr="© OpenStreetMap contributors © CARTO",
         )
         folium.Circle(
             radius=radius_m, location=[st.session_state.clicked_lat, st.session_state.clicked_lon],
