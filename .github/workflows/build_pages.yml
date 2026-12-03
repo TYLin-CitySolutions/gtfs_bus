@@ -12,6 +12,10 @@ concurrency:
 jobs:
   combine-publish:
     runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+
     permissions:
       pages: write
       id-token: write
